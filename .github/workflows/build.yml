@@ -109,7 +109,8 @@ jobs:
           xcode-version: "16.2"
       - name: Download iOS platform
         if: matrix.scheme == 'bootstrap'
-        run: xcodebuild -downloadPlatform iOS -buildVersion 18.2      - name: Generate Managed.plist (managed build)
+        run: xcodebuild -downloadPlatform iOS -buildVersion 18.2
+      - name: Generate Managed.plist (managed build)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.is_managed == true }}
         env:
           # Inputs (kept up to 10)
